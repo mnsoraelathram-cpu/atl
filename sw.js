@@ -1,0 +1,1 @@
+const C='atl1';addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>c.add('./')))});addEventListener('activate',e=>e.waitUntil(clients.claim()));addEventListener('fetch',e=>{if(e.request.mode=='navigate')e.respondWith(fetch(e.request).then(r=>{const k=r.clone();if(r.ok)caches.open(C).then(c=>c.put('./',k));return r}).catch(()=>caches.match('./')))});
